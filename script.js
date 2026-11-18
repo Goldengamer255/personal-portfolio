@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     /* ---------- Scroll reveal (your original idea, kept) ---------- */
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targetElements = document.querySelectorAll('.project-card, #projects h2, #skills h2, .skill-groups > div, #experience h2, #beyond h2, .timeline li, .beyond > div, footer');
+    const targetElements = document.querySelectorAll('.project-card, #projects h2, #skills h2, .skill-groups > div, #certifications h2, .cert, #experience h2, #beyond h2, .timeline li, .beyond > div, footer');
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
         // Show everything immediately
@@ -21,6 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
             revealObserver.observe(el);
         });
     }
+
+    /* ---------- Toolbox: number each tag so the power-on animation can stagger ---------- */
+    document.querySelectorAll('.skill-group').forEach((group) => {
+        group.querySelectorAll('.tags li').forEach((li, i) => li.style.setProperty('--i', i));
+    });
 
     /* ---------- Footer year ---------- */
     const yearEl = document.getElementById('year');
@@ -52,18 +57,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = document.querySelectorAll('#project-grid .project-card');
     const emptyMsg = document.getElementById('empty');
 
-    chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-            const filter = chip.dataset.filter;
-            chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    function applyFilter(filter) {
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
 
-            let shown = 0;
-            cards.forEach((card) => {
-                const match = filter === 'all' || card.dataset.tags.split(' ').includes(filter);
-                card.hidden = !match;
-                if (match) shown++;
-            });
-            emptyMsg.hidden = shown > 0;
+        let shown = 0;
+        cards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.tags.split(' ').includes(filter);
+            card.hidden = !match;
+            if (match) shown++;
         });
+        emptyMsg.hidden = shown > 0;
+    }
+
+    chips.forEach((chip) => {
+        chip.addEventListener('click', () => applyFilter(chip.dataset.filter));
     });
+
+    // Open on the starred projects (the chip marked pressed in the HTML)
+    const startChip = document.querySelector('.chip[aria-pressed="true"]');
+    if (startChip) applyFilter(startChip.dataset.filter);
 });

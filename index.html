@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -69,25 +69,60 @@
     <section id="skills" aria-labelledby="skills-h">
         <h2 id="skills-h">Toolbox</h2>
         <div class="skill-groups">
-            <div>
+            <div class="skill-group">
                 <h3>Languages</h3>
-                <ul class="tags">
-                    <li>Java</li><li>JavaScript</li><li>C#</li><li>C</li><li>Python</li><li>SQL</li><li>HTML &amp; CSS</li><li>SVG</li>
-                </ul>
+                <ul class="tags tags-languages"><li>Java</li><li>Python</li><li>C</li><li>C#</li><li>JavaScript</li><li>SQL</li><li>MATLAB</li><li>HTML</li><li>CSS</li><li>SVG</li></ul>
             </div>
-            <div>
+            <div class="skill-group">
                 <h3>Web</h3>
-                <ul class="tags">
-                    <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Spring Boot</li><li>ASP.NET Core</li>
-                </ul>
+                <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>Tailwind CSS</li></ul>
             </div>
-            <div>
-                <h3>Tools</h3>
-                <ul class="tags">
-                    <li>Git</li><li>Maven</li><li>EF Core</li><li>Hibernate / JPA</li><li>SQLite</li><li>JUnit &amp; JaCoCo</li>
-                </ul>
+            <div class="skill-group">
+                <h3>Java and .NET</h3>
+                <ul class="tags"><li>Spring Boot</li><li>Spring Data JPA/Hibernate</li><li>ASP.NET Core</li><li>Entity Framework Core</li><li>JavaFX</li><li>Scene Builder</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Data</h3>
+                <ul class="tags"><li>MongoDB</li><li>SQLite</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Testing and CI</h3>
+                <ul class="tags"><li>Playwright</li><li>Mockito</li><li>JaCoCo</li><li>GitHub Actions CI</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Machine learning</h3>
+                <ul class="tags"><li>PyTorch</li><li>scikit-learn</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Dev tools</h3>
+                <ul class="tags"><li>Git</li><li>Maven</li><li>Makefiles</li><li>Linux command line</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Concepts</h3>
+                <ul class="tags tags-concepts"><li>OOP</li><li>Design patterns</li><li>Data structures and algorithms</li><li>REST API design</li><li>JWT authentication</li><li>Concurrency control</li><li>Memory management</li><li>Responsive design</li><li>PWA</li><li>Software testing</li><li>Machine learning (neural networks, clustering, PCA)</li></ul>
             </div>
         </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" aria-labelledby="certs-h">
+        <h2 id="certs-h">Certifications</h2>
+        <ul class="certs">
+            <li class="cert" data-status="in-progress">
+                <p class="cert-issuer">University of Helsinki</p>
+                <h3>Full Stack Open</h3>
+                <p class="cert-status">In progress, currently on Part 1</p>
+                <p class="cert-note">An online course on modern JavaScript-based web development across the frontend, backend and database.</p>
+                <a href="https://fullstackopen.com/en/" target="_blank" rel="noopener" class="project-link">View course</a>
+            </li>
+            <li class="cert" data-status="in-progress">
+                <p class="cert-issuer">Amazon Web Services</p>
+                <h3>AWS Certified Solutions Architect &ndash; Associate</h3>
+                <p class="cert-status">In progress</p>
+                <p class="cert-note">Designing resilient, high-performing, secure and cost-optimised architectures on AWS.</p>
+                <a href="https://aws.amazon.com/certification/certified-solutions-architect-associate" target="_blank" rel="noopener" class="project-link">View certification</a>
+            </li>
+        </ul>
     </section>
 
     <!-- Projects -->
@@ -96,7 +131,8 @@
         <p class="section-note">Personal and university projects. Coursework code stays private to respect academic integrity, so I'm happy to walk through any of it in an interview.</p>
 
         <div class="filters" role="group" aria-label="Filter projects">
-            <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="starred" aria-pressed="true">&#9733; Starred</button>
+            <button type="button" class="chip" data-filter="all" aria-pressed="false">All</button>
             <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
             <button type="button" class="chip" data-filter="backend" aria-pressed="false">Backend</button>
             <button type="button" class="chip" data-filter="systems" aria-pressed="false">Systems</button>
@@ -105,26 +141,30 @@
 
         <div class="project-grid" id="project-grid">
             <!-- BloomGI -->
-            <article class="project-card" data-tags="web backend">
+            <article class="project-card" data-tags="starred web backend">
                 <img class="project-media" src="images/projects/bloomgi.svg" alt="" width="640" height="340" loading="lazy">
-                <h3>BloomGI Analytics Platform <span class="status-tag">(in progress)</span></h3>
+                <h3>BloomGI Analytics Platform</h3>
                 <p>A full-stack MERN health platform engineered to securely track symptom telemetry and map physiological trigger trends over time.</p>
                 <ul class="tech-badges">
                     <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
                 </ul>
-                <a href="https://github.com/Goldengamer255/BloomGI" target="_blank" rel="noopener" class="project-link">View repository &rarr;</a>
+                <div class="project-links">
+                    <a href="https://bloomgi.onrender.com/" target="_blank" rel="noopener" class="project-link">View live site</a>
+                </div>
+                <p class="coursework">Source code private</p>
             </article>
 
             <!-- Modern Floors -->
-            <article class="project-card" data-tags="web">
+            <article class="project-card" data-tags="starred web">
                 <img class="project-media" src="images/projects/modern-floors.svg" alt="" width="640" height="340" loading="lazy">
                 <h3>Modern Floors website</h3>
                 <p>The public website for my family's flooring business. It shows customers what the business does and gives them a clear way to get in touch.</p>
                 <ul class="tech-badges">
                     <li>HTML</li><li>CSS</li><li>JavaScript</li>
                 </ul>
-                <!-- Add your repo or live site link here:
-                <a href="https://..." target="_blank" rel="noopener" class="project-link">View repository &rarr;</a> -->
+                <div class="project-links">
+                    <a href="https://modernfloors.co.nz/" target="_blank" rel="noopener" class="project-link">Visit website</a>
+                </div>
             </article>
 
             <!-- NZSL web app -->
@@ -139,7 +179,7 @@
             </article>
 
             <!-- NZSL API -->
-            <article class="project-card" data-tags="backend web">
+            <article class="project-card" data-tags="starred backend web">
                 <img class="project-media" src="images/projects/nzsl-api.svg" alt="" width="640" height="340" loading="lazy">
                 <h3>NZSL web API</h3>
                 <p>A REST API for the same group: searchable signs, images with a fallback, and comments. Version two adds Basic Authentication, role-based access for users and organizers, and iCalendar (RFC 5545) event output.</p>
@@ -150,7 +190,7 @@
             </article>
 
             <!-- Flight booking -->
-            <article class="project-card" data-tags="backend">
+            <article class="project-card" data-tags="starred backend">
                 <img class="project-media" src="images/projects/flight-booking.svg" alt="" width="640" height="340" loading="lazy">
                 <h3>Flight booking service</h3>
                 <p>A RESTful booking service with registration and login, flight search, and seat booking and cancellation. All 40 integration tests pass.</p>
@@ -161,18 +201,21 @@
             </article>
 
             <!-- LAVS -->
-            <article class="project-card" data-tags="backend">
+            <article class="project-card" data-tags="starred backend">
                 <img class="project-media" src="images/projects/lavs.svg" alt="" width="640" height="340" loading="lazy">
                 <h3>Loan application and verification system</h3>
                 <p>A four-person team project. I built the business-rules layer that validates applications and the repayment service, and set up JaCoCo to hold the codebase to 95% test coverage.</p>
                 <ul class="tech-badges">
                     <li>Java</li><li>Maven</li><li>JaCoCo</li>
                 </ul>
+                <div class="project-links">
+                    <a href="https://www.youtube.com/watch?v=eYy1QFQaWfQ" target="_blank" rel="noopener" class="project-link">Watch demo</a>
+                </div>
                 <p class="coursework">University coursework, code private</p>
             </article>
 
             <!-- Scheduler -->
-            <article class="project-card" data-tags="systems">
+            <article class="project-card" data-tags="starred systems">
                 <img class="project-media" src="images/projects/scheduler.svg" alt="" width="640" height="340" loading="lazy">
                 <h3>Parallel task scheduler</h3>
                 <p>A team of five built a scheduler that places a graph of dependent tasks onto processors. I wrote the search pruning (critical-path and load-balance bounds, duplicate-state detection) and shipped the runnable jar.</p>

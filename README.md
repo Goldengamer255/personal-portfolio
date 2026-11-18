@@ -29,7 +29,7 @@ My personal portfolio site: a dark, neon-themed single page that shows my projec
 | Markup | Semantic HTML5 |
 | Styling | Plain CSS with custom properties, Grid and Flexbox |
 | Behaviour | Vanilla JavaScript (`IntersectionObserver` for reveals and nav highlighting, a small filter script) |
-| Fonts | Space Grotesk, Inter and JetBrains Mono, loaded from Google Fonts |
+| Fonts | Schibsted Grotesk, with JetBrains Mono for the tech badges, loaded from Google Fonts |
 | Hosting | GitHub Pages |
 
 ## Project structure
@@ -86,4 +86,4 @@ Most of the projects shown are university coursework. Their source code is kept 
 
 - Portrait: my own photo.
 - Project illustrations: drawn as SVG for this site.
-- Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), [Inter](https://fonts.google.com/specimen/Inter) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), all open source via Google Fonts.
+- Fonts: [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), both open source via Google Fonts.

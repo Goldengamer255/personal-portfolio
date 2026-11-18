@@ -4,17 +4,17 @@
 :root {
     --bg-main: #060913;
     --bg-surface: #0d1527;
-    --accent-glow: #00f0ff;       /* cyan */
-    --accent-highlight: #ff007f;  /* magenta */
+    --accent-glow: #3fe1f0;       /* cyan: anything you can click */
+    --accent-highlight: #ff3b8d;  /* pink: highlights */
     --accent-blue: #0088ff;
     --text-bright: #f8fafc;
     --text-body: #c2cbd8;
     --text-dim: #8a99ad;          /* raised from #64748b so small text passes contrast */
-    --border-glow: rgba(255, 0, 127, 0.2);
+    --border-glow: rgba(255, 59, 141, 0.2);
     --line: rgba(255, 255, 255, 0.08);
 
-    --font-display: "Space Grotesk", system-ui, sans-serif;
-    --font-body: "Inter", system-ui, sans-serif;
+    --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+    --font-body: "Schibsted Grotesk", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", "Courier New", monospace;
 }
 
@@ -117,7 +117,7 @@ nav {
 }
 
 .logo {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-weight: 700;
     font-size: 1.25rem;
     color: var(--text-bright);
@@ -127,7 +127,7 @@ nav {
 
 .logo span {
     color: var(--accent-highlight);
-    text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+    text-shadow: 0 0 10px rgba(255, 59, 141, 0.6);
 }
 
 nav ul {
@@ -208,7 +208,7 @@ h2 {
     font-weight: 500;
     line-height: 1.45;
     color: var(--accent-highlight);
-    text-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+    text-shadow: 0 0 15px rgba(255, 59, 141, 0.2);
     max-width: 36rem;
     margin-bottom: 16px;
 }
@@ -241,11 +241,11 @@ h2 {
 .btn-primary {
     background: var(--accent-glow);
     color: var(--bg-main);
-    box-shadow: 0 0 22px rgba(0, 240, 255, 0.25);
+    box-shadow: 0 0 22px rgba(63, 225, 240, 0.25);
 }
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.45);
+    box-shadow: 0 0 30px rgba(63, 225, 240, 0.45);
 }
 
 .btn-ghost {
@@ -253,8 +253,8 @@ h2 {
     border-color: rgba(255, 255, 255, 0.22);
 }
 .btn-ghost:hover {
-    border-color: var(--accent-highlight);
-    color: var(--accent-highlight);
+    border-color: var(--accent-glow);
+    color: var(--accent-glow);
     transform: translateY(-2px);
 }
 
@@ -262,7 +262,7 @@ h2 {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.85rem;
     color: var(--text-dim);
 }
@@ -271,14 +271,14 @@ h2 {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #22e58a;
-    box-shadow: 0 0 0 0 rgba(34, 229, 138, 0.6);
+    background: var(--accent-glow);
+    box-shadow: 0 0 0 0 rgba(63, 225, 240, 0.6);
     animation: ping 2.4s ease-out infinite;
 }
 
 @keyframes ping {
-    0%   { box-shadow: 0 0 0 0 rgba(34, 229, 138, 0.55); }
-    80%, 100% { box-shadow: 0 0 0 10px rgba(34, 229, 138, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(63, 225, 240, 0.55); }
+    80%, 100% { box-shadow: 0 0 0 10px rgba(63, 225, 240, 0); }
 }
 
 /* Portrait frame */
@@ -289,7 +289,7 @@ h2 {
     flex: none;
     border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
     background: linear-gradient(45deg, var(--accent-highlight), var(--accent-glow));
-    box-shadow: 0 0 40px rgba(255, 0, 127, 0.25);
+    box-shadow: 0 0 40px rgba(255, 59, 141, 0.25);
     overflow: hidden;
     border: 2px solid rgba(255, 255, 255, 0.1);
 }
@@ -377,10 +377,10 @@ h2 {
 }
 
 .tech-badges li {
-    background-color: rgba(255, 0, 127, 0.08);
+    background-color: rgba(255, 59, 141, 0.08);
     color: var(--accent-highlight);
-    border: 1px solid rgba(255, 0, 127, 0.15);
-    font-family: var(--font-mono);
+    border: 1px solid rgba(255, 59, 141, 0.15);
+    font-family: var(--font-mono);   /* the only monospace on the page: code-style text */
     font-size: 0.75rem;
     font-weight: 700;
     padding: 5px 12px;
@@ -396,7 +396,16 @@ h2 {
     font-size: 0.9rem;
     transition: color 0.2s;
 }
-.project-link:hover { color: var(--accent-highlight); }
+.project-link:hover { color: var(--text-bright); }
+
+/* One or more links at the bottom of a card */
+.project-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+.project-links + .coursework { margin-top: 16px !important; }
 
 /* Scroll reveal (kept from your version) */
 .scroll-reveal {
@@ -442,14 +451,27 @@ h2 {
 #skills { padding-top: 40px; }
 #skills h2 { margin-bottom: 32px; }
 
+/* One row per category: label on the left, tags flowing on the right */
 .skill-groups {
+    border-top: 1px solid var(--line);
+}
+.skill-group {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 32px;
+    grid-template-columns: 11rem 1fr;
+    gap: 12px 32px;
+    align-items: start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+.skill-group h3 { padding-top: 8px; margin-bottom: 0 !important; }
+
+@media (max-width: 40rem) {
+    .skill-group { grid-template-columns: 1fr; }
+    .skill-group h3 { padding-top: 0; }
 }
 
 .skill-groups h3 {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--accent-glow);
@@ -478,7 +500,7 @@ h2 {
 
 .tags li:hover {
     border-color: var(--accent-glow);
-    box-shadow: 0 0 14px rgba(0, 240, 255, 0.15);
+    box-shadow: 0 0 14px rgba(63, 225, 240, 0.15);
 }
 
 /* Filters */
@@ -508,10 +530,10 @@ h2 {
 }
 
 .chip[aria-pressed="true"] {
-    background: rgba(0, 240, 255, 0.1);
+    background: rgba(63, 225, 240, 0.1);
     border-color: var(--accent-glow);
     color: var(--accent-glow);
-    box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+    box-shadow: 0 0 16px rgba(63, 225, 240, 0.18);
 }
 
 /* display:flex on .project-card would override the hidden attribute */
@@ -520,7 +542,7 @@ h2 {
 .project-card .tech-badges { margin-bottom: 24px; }
 
 .coursework {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.75rem;
     color: var(--text-dim);
     margin: auto 0 0 !important;   /* pins the note to the bottom of the card */
@@ -557,7 +579,7 @@ h2 {
 }
 
 .when {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 500;
     color: var(--accent-glow);
@@ -593,7 +615,6 @@ footer {
     max-width: 1000px;
     margin: 0 auto;
     padding: 64px 0 40px;
-    border-top: 1px solid var(--line);
     text-align: left;
 }
 
@@ -610,11 +631,11 @@ footer h2 { margin-bottom: 14px; }
     line-height: 1.1;
     color: var(--accent-glow);
     text-decoration: none;
-    text-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+    text-shadow: 0 0 22px rgba(63, 225, 240, 0.35);
     overflow-wrap: anywhere;
     transition: color 0.2s, text-shadow 0.2s;
 }
-.mail:hover { color: var(--accent-highlight); text-shadow: 0 0 22px rgba(255, 0, 127, 0.4); }
+.mail:hover { color: var(--text-bright); text-shadow: 0 0 22px rgba(63, 225, 240, 0.5); }
 
 .links {
     list-style: none;
@@ -625,7 +646,7 @@ footer h2 { margin-bottom: 14px; }
     font-weight: 600;
 }
 .links a { color: var(--text-bright); text-decoration: none; }
-.links a:hover { color: var(--accent-highlight); }
+.links a:hover { color: var(--accent-glow); }
 
 .fine {
     margin-top: 70px;
@@ -667,4 +688,107 @@ footer h2 { margin-bottom: 14px; }
     font-weight: 500;
     color: var(--accent-glow);
     white-space: nowrap;
+}
+
+/* ============================================================
+   Toolbox: tag styles by kind, and the power-on moment
+   ============================================================ */
+/* Languages: cyan-tinted. Tools: the default tag. Concepts: quieter outlined pills, because they are ideas, not things you install. */
+.tags-languages li {
+    background: rgba(63, 225, 240, 0.06);
+    border-color: rgba(63, 225, 240, 0.22);
+}
+.tags-concepts li {
+    border-radius: 999px;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: transparent;
+    color: var(--text-body);
+}
+
+/* When a group scrolls into view its tags light up one after another, like a neon sign starting.
+   The delay comes from --i, which script.js sets per tag. Plays once. */
+.skill-group.active .tags li {
+    animation: power-on 0.9s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 38ms + 150ms);
+}
+
+@keyframes power-on {
+    0%   { opacity: 0.2; box-shadow: none; }
+    16%  { opacity: 1;   border-color: var(--accent-glow); box-shadow: 0 0 18px rgba(63, 225, 240, 0.55); }
+    30%  { opacity: 0.4; border-color: var(--line);        box-shadow: none; }
+    44%  { opacity: 1;   border-color: var(--accent-glow); box-shadow: 0 0 16px rgba(63, 225, 240, 0.45); }
+    100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-group.active .tags li { animation: none; }
+}
+
+/* ============================================================
+   Certifications
+   ============================================================ */
+#certifications { padding-top: 40px; }
+#certifications h2 { margin-bottom: 32px; }
+
+.certs {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* A dashed edge means "in progress"; it becomes solid when the certification is earned. */
+.cert {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 4px 26px;
+    border-left: 2px dashed var(--accent-glow);
+}
+.cert[data-status="earned"] { border-left-style: solid; }
+
+.cert-issuer {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+}
+.cert h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--text-bright);
+    margin-bottom: 10px;
+}
+.cert-status {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-glow);
+    margin-bottom: 14px;
+}
+.cert-note {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    max-width: 46ch;
+}
+.cert .project-link { margin-top: auto; align-self: flex-start; }
+
+@media (max-width: 40rem) {
+    .certs { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Type and link finishing
+   ============================================================ */
+/* Headings: heavier and tighter, so the type carries the personality */
+h1, h2 { font-weight: 800; letter-spacing: -0.03em; }
+.project-card h3, .cert h3 { font-weight: 700; letter-spacing: -0.01em; }
+.logo { font-weight: 800; letter-spacing: -0.02em; }
+
+/* Links are underlined text, no arrows */
+.project-link, .links a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
 }
