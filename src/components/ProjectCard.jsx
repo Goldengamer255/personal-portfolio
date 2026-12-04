@@ -18,7 +18,25 @@ export default function ProjectCard({ project }) {
     >
       {/* React Bits: a light that follows the cursor across the card */}
       <SpotlightCard className="project-card w-full" spotlightColor="#86c98a" intensity={0.14}>
-        <img className="project-media" src={asset(image)} alt="" width="640" height="340" loading="lazy" />
+        <div className="project-media relative overflow-hidden">
+          <img
+            className="size-full object-cover transition-transform duration-500 [.project-card:hover_&]:scale-106 motion-reduce:transition-none"
+            src={asset(image)}
+            alt=""
+            width="640"
+            height="340"
+            loading="lazy"
+          />
+          {/* A green block that wipes away to uncover the picture */}
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-0 origin-top bg-accent"
+            initial={{ scaleY: 1 }}
+            whileInView={{ scaleY: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
+          />
+        </div>
         <h3>{title}</h3>
         <p>{description}</p>
         <ul className="tech-badges">

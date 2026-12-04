@@ -7,6 +7,7 @@ const sections = [
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'beyond', label: 'Beyond code' },
+  { id: 'contact', label: 'Contact' },
 ]
 const ids = sections.map((section) => section.id)
 

@@ -6,6 +6,7 @@ import Experience from './components/Experience'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Marquee from './components/Marquee'
 import PixelTrail from './components/PixelTrail'
 import Projects from './components/Projects'
 import SideDots from './components/SideDots'
@@ -28,6 +29,7 @@ export default function App() {
       <SideDots />
       <main>
         <Hero />
+        <Marquee />
         <Toolbox />
         <Certifications />
         <Projects />

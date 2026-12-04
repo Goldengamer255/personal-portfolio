@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useRef } from 'react'
 import { timeline } from '../data/experience'
 import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -28,9 +29,7 @@ export default function Experience() {
 
   return (
     <section id="experience" aria-labelledby="experience-h">
-      <Reveal as="h2" id="experience-h">
-        Experience and education
-      </Reveal>
+      <SectionHeading id="experience-h">Experience and education</SectionHeading>
       <div ref={wrap} className="relative pl-6">
         <span
           ref={line}

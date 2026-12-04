@@ -1,12 +1,11 @@
 import { skillGroups } from '../data/skills'
 import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
 
 export default function Toolbox() {
   return (
     <section id="skills" aria-labelledby="skills-h">
-      <Reveal as="h2" id="skills-h">
-        Toolbox
-      </Reveal>
+      <SectionHeading id="skills-h">Toolbox</SectionHeading>
       <div className="skill-groups">
         {skillGroups.map((group) => (
           <Reveal key={group.title} className="skill-group">

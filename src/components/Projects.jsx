@@ -2,7 +2,7 @@ import { AnimatePresence } from 'motion/react'
 import { useState } from 'react'
 import { filters, projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
-import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
 
 export default function Projects() {
   // State: which filter chip is selected. Changing it re-renders this section.
@@ -11,9 +11,7 @@ export default function Projects() {
 
   return (
     <section id="projects" aria-labelledby="projects-h">
-      <Reveal as="h2" id="projects-h">
-        Featured Work
-      </Reveal>
+      <SectionHeading id="projects-h">Featured Work</SectionHeading>
       <p className="section-note">
         Personal and university projects. Coursework code stays private to respect academic integrity, so I'm happy to walk through any of it in an interview.
       </p>

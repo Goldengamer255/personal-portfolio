@@ -29,7 +29,7 @@ My personal portfolio site: a dark, dark, forest-green single page that shows my
 | UI | React |
 | Build tool | Vite |
 | Styling | Tailwind CSS, plus custom CSS for the existing design |
-| Motion | Motion, GSAP ScrollTrigger, two React Bits components and a custom pixel cursor trail |
+| Motion | Motion (including scroll-linked effects), GSAP ScrollTrigger, two React Bits components and a custom pixel cursor trail |
 | Behaviour | React hooks (`IntersectionObserver` for reveals and nav highlighting, state for the project filters) |
 | Fonts | Schibsted Grotesk, with JetBrains Mono for the tech badges, loaded from Google Fonts |
 | Hosting | GitHub Pages, deployed by GitHub Actions |

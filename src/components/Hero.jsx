@@ -49,7 +49,7 @@ export default function Hero() {
     // The margin trick makes the hero full width even though <main> is narrow.
     <section
       id="about"
-      className="relative mx-[calc(50%-50vw)] flex flex-col overflow-hidden py-0 lg:h-[calc(100svh-6rem)] lg:min-h-[600px]"
+      className="relative mx-[calc(50%-50vw)] flex flex-col overflow-hidden py-0 lg:h-[calc(100svh-4.5rem)] lg:min-h-[600px]"
     >
       {squares.map((square) => (
         <motion.span
@@ -96,15 +96,15 @@ export default function Hero() {
         </motion.p>
         <motion.h1
           variants={rise}
-          className="m-0 text-[clamp(3.2rem,8vw,7rem)] leading-[0.95] font-extrabold tracking-tighter text-bright"
+          className="m-0 text-[clamp(3.2rem,min(8vw,19svh),12rem)] leading-[0.95] font-extrabold tracking-tighter text-bright"
         >
           {/* React Bits: letters get heavier and turn green near the cursor */}
           {["Hi, I'm", 'Tanush.'].map((line) => (
             <span key={line} className="block">
               <VariableProximity
                 label={line}
-                fromFontVariationSettings="'wght' 500"
-                toFontVariationSettings="'wght' 800"
+                fromFontVariationSettings="'wght' 700"
+                toFontVariationSettings="'wght' 900"
                 radius={150}
                 falloff="gaussian"
                 fromColor="#f3f6f1"
@@ -140,12 +140,12 @@ export default function Hero() {
       </motion.div>
 
       <motion.div
-        className="relative order-3 px-6 py-8 lg:absolute lg:right-24 lg:bottom-10 lg:max-w-[18rem] xl:max-w-[24rem] lg:p-0 lg:text-right xl:right-32"
+        className="relative order-3 px-6 py-8 lg:absolute lg:right-24 lg:bottom-10 lg:max-w-[18rem] xl:max-w-[24rem] min-[1900px]:max-w-[34rem] lg:p-0 lg:text-right xl:right-32"
         variants={stagger}
         initial="hidden"
         animate="show"
       >
-        <motion.p variants={rise} className="mb-7 text-lg">
+        <motion.p variants={rise} className="mb-7 text-lg min-[1900px]:text-2xl">
           I'm a Software Engineering (Honours) student at the University of Auckland, building full-stack apps and
           backend services. I graduate in 2027.
         </motion.p>

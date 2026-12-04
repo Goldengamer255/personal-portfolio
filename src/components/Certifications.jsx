@@ -1,12 +1,11 @@
 import { certifications } from '../data/certifications'
 import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
 
 export default function Certifications() {
   return (
     <section id="certifications" aria-labelledby="certs-h">
-      <Reveal as="h2" id="certs-h">
-        Certifications
-      </Reveal>
+      <SectionHeading id="certs-h">Certifications</SectionHeading>
       <ul className="certs">
         {certifications.map((cert) => (
           <Reveal as="li" key={cert.name} className="cert" data-status={cert.status}>

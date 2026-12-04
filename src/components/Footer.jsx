@@ -1,12 +1,12 @@
-import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
 
 // This component is styled with Tailwind classes instead of CSS in index.css.
 const linkClass = 'text-bright underline decoration-1 underline-offset-4 hover:text-accent'
 
 export default function Footer() {
   return (
-    <Reveal as="footer" id="contact" className="mx-auto max-w-[1000px] pt-16 pb-10">
-      <h2 className="mb-3.5">Let's talk</h2>
+    <footer id="contact" className="mx-auto max-w-[1000px] pt-20 pb-10">
+      <SectionHeading className="mb-4 text-[clamp(3.4rem,13vw,9rem)]">Let's talk.</SectionHeading>
       <p className="max-w-[30rem]">
         I'm looking for software engineering work. Email is the quickest way to reach me.
       </p>
@@ -31,6 +31,6 @@ export default function Footer() {
       <p className="mt-[70px] text-[0.85rem] text-dim">
         Built with React and Tailwind CSS. &copy; {new Date().getFullYear()} Tanush.
       </p>
-    </Reveal>
+    </footer>
   )
 }
