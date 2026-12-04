@@ -1,6 +1,6 @@
 # Tanush | Personal Portfolio
 
-My personal portfolio site: a dark, neon-themed single page that shows my projects, skills, experience and interests. It is built by hand with plain HTML, CSS and JavaScript, with no frameworks and no build step.
+My personal portfolio site: a dark, dark, forest-green single page that shows my projects, skills, experience and interests. It is built with React, Vite and Tailwind CSS.
 
 **Live site:** https://goldengamer255.github.io/personal-portfolio/
 
@@ -8,7 +8,7 @@ My personal portfolio site: a dark, neon-themed single page that shows my projec
 
 - **Hero:** a short introduction, links to my projects and contact details, and my availability for internships and graduate roles.
 - **Toolbox:** the languages, web frameworks and tools I work with.
-- **Featured work:** 11 projects with a custom illustration for each, filterable by category (Web, Backend, Systems, AI).
+- **Featured work:** 11 projects each with a screenshot or illustration, filterable by category (Web, Backend, Systems, AI).
 - **Experience and education:** a timeline of my degree and work history.
 - **Beyond code:** hobbies and interests outside of software.
 - **Contact:** email, GitHub and LinkedIn.
@@ -26,51 +26,48 @@ My personal portfolio site: a dark, neon-themed single page that shows my projec
 
 | Area | Choice |
 | --- | --- |
-| Markup | Semantic HTML5 |
-| Styling | Plain CSS with custom properties, Grid and Flexbox |
-| Behaviour | Vanilla JavaScript (`IntersectionObserver` for reveals and nav highlighting, a small filter script) |
+| UI | React |
+| Build tool | Vite |
+| Styling | Tailwind CSS, plus custom CSS for the existing design |
+| Motion | Motion, GSAP ScrollTrigger, two React Bits components and a custom pixel cursor trail |
+| Behaviour | React hooks (`IntersectionObserver` for reveals and nav highlighting, state for the project filters) |
 | Fonts | Schibsted Grotesk, with JetBrains Mono for the tech badges, loaded from Google Fonts |
-| Hosting | GitHub Pages |
+| Hosting | GitHub Pages, deployed by GitHub Actions |
 
 ## Project structure
 
 ```
 personal-portfolio/
-├── index.html          # All page content
-├── style.css           # Design tokens, layout and components
-├── script.js           # Scroll reveal, nav highlighting, project filters
-├── avatar-720.jpg      # Portrait used in the hero
-├── favicon.svg         # Browser tab icon
-├── og-image.png        # Link preview image (1200 x 630)
-└── images/
-    └── projects/       # One SVG illustration per project
+├── index.html          # Page shell and meta tags
+├── public/             # Portrait, favicon, link preview and project illustrations
+└── src/
+    ├── App.jsx         # Order of the page sections
+    ├── components/     # One file per section
+    ├── data/           # Text for projects, skills, experience and so on
+    ├── hooks/          # Scroll reveal and nav highlighting
+    ├── index.css       # Tailwind setup and colour names
+    └── styles.css      # Design tokens, layout and components
 ```
 
 ## Run it locally
 
-There is nothing to install. Either open `index.html` in a browser, or serve the folder so it behaves like the live site:
+Needs Node.js 22.12 or newer.
 
 ```bash
-# from the project folder
-python -m http.server 8000
-# then visit http://localhost:8000
+npm install
+npm run dev
+# then open the address it prints
 ```
-
-The fonts load from Google Fonts, so you need an internet connection to see the intended typography. Without one the site falls back to your system fonts.
 
 ## Customising
 
-- **Colours and fonts:** edit the custom properties at the top of `style.css` (`--accent-glow`, `--accent-highlight`, `--font-display`, and so on).
-- **Projects:** each project is an `<article class="project-card">` in `index.html`. The `data-tags` attribute controls which filters it appears under (`web`, `backend`, `systems`, `ai`). Add a matching SVG to `images/projects/` and an `<img class="project-media">` at the top of the card.
-- **Link preview:** the `og:url` and `og:image` tags in the `<head>` of `index.html` use the GitHub Pages address. Update them if the site moves to a different domain.
+- **Colours:** edit the custom properties at the top of `src/styles.css`.
+- **Projects:** add an entry to `src/data/projects.js` and its SVG to `public/images/projects/`. The `tags` list controls which filters it appears under.
+- **Link preview:** the `og:url` and `og:image` tags in `index.html` use the GitHub Pages address.
 
 ## Deployment
 
-The site is deployed with GitHub Pages straight from the `main` branch:
-
-1. Push to `main`.
-2. In the repository, go to **Settings**, then **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it. In the repository's **Settings**, then **Pages**, the source must be **GitHub Actions**.
 
 ## A note on the projects
 

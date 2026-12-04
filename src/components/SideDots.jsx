@@ -1,0 +1,31 @@
+import { useActiveSection } from '../hooks/useActiveSection'
+
+const sections = [
+  { id: 'about', label: 'Welcome' },
+  { id: 'skills', label: 'Toolbox' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'beyond', label: 'Beyond code' },
+]
+const ids = sections.map((section) => section.id)
+
+// Dots down the right edge; the section you're reading shows its name.
+export default function SideDots() {
+  const active = useActiveSection(ids) ?? 'about'
+
+  return (
+    <nav aria-label="Sections" className="fixed top-1/2 right-6 z-40 block -translate-y-1/2 p-0 max-xl:hidden">
+      {sections.map(({ id, label }) => (
+        <a key={id} href={`#${id}`} aria-label={label} className="group flex items-center justify-end gap-3 py-1.5 no-underline">
+          <span
+            className={`text-xs font-semibold text-bright transition-opacity group-hover:opacity-100 ${active === id ? 'opacity-100' : 'opacity-0'}`}
+          >
+            {label}
+          </span>
+          <span className={`size-2 transition-all ${active === id ? 'scale-150 bg-accent' : 'bg-dim/50'}`} />
+        </a>
+      ))}
+    </nav>
+  )
+}
