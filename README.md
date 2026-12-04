@@ -1,6 +1,6 @@
 # Tanush | Personal Portfolio
 
-My personal portfolio site: a dark, dark, forest-green single page that shows my projects, skills, experience and interests. It is built with React, Vite and Tailwind CSS.
+My personal portfolio site: a dark, forest-green single page that shows my projects, skills, experience and interests. It is built with React, Vite and Tailwind CSS.
 
 **Live site:** https://goldengamer255.github.io/personal-portfolio/
 
@@ -8,7 +8,7 @@ My personal portfolio site: a dark, dark, forest-green single page that shows my
 
 - **Hero:** a short introduction, links to my projects and contact details, and my availability for internships and graduate roles.
 - **Toolbox:** the languages, web frameworks and tools I work with.
-- **Featured work:** 11 projects each with a screenshot or illustration, filterable by category (Web, Backend, Systems, AI).
+- **Featured work:** 12 projects, each with a screenshot or illustration, filterable by category (Web, Backend, Systems, AI).
 - **Experience and education:** a timeline of my degree and work history.
 - **Beyond code:** hobbies and interests outside of software.
 - **Contact:** email, GitHub and LinkedIn.
@@ -17,9 +17,9 @@ My personal portfolio site: a dark, dark, forest-green single page that shows my
 
 - Responsive layout that works from phones to wide desktop screens.
 - Project filters that update the grid instantly, with an empty state for categories with no projects.
-- Scroll-reveal animations and a navigation bar that highlights the section you are reading.
+- Scroll-driven animations and a navigation bar that highlights the section you are reading.
 - Accessibility basics: a skip link, visible keyboard focus styles, semantic HTML, `aria-pressed` on the filter buttons, and `prefers-reduced-motion` support that switches the animations off.
-- Hand-built SVG illustrations for every project, so the images stay sharp at any size and are tiny to load.
+- Screenshots for the live websites and SVG illustrations for the other projects.
 - Link preview tags (Open Graph) and a favicon.
 
 ## Tech
@@ -30,7 +30,7 @@ My personal portfolio site: a dark, dark, forest-green single page that shows my
 | Build tool | Vite |
 | Styling | Tailwind CSS, plus custom CSS for the existing design |
 | Motion | Motion (including scroll-linked effects), GSAP ScrollTrigger, two React Bits components and a custom pixel cursor trail |
-| Behaviour | React hooks (`IntersectionObserver` for reveals and nav highlighting, state for the project filters) |
+| Behaviour | React hooks (`IntersectionObserver` for nav highlighting, state for the project filters) |
 | Fonts | Schibsted Grotesk, with JetBrains Mono for the tech badges, loaded from Google Fonts |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
@@ -39,7 +39,7 @@ My personal portfolio site: a dark, dark, forest-green single page that shows my
 ```
 personal-portfolio/
 ├── index.html          # Page shell and meta tags
-├── public/             # Portrait, favicon, link preview and project illustrations
+├── public/             # Portrait, favicon, link preview and project images
 └── src/
     ├── App.jsx         # Order of the page sections
     ├── components/     # One file per section
@@ -62,7 +62,7 @@ npm run dev
 ## Customising
 
 - **Colours:** edit the custom properties at the top of `src/styles.css`.
-- **Projects:** add an entry to `src/data/projects.js` and its SVG to `public/images/projects/`. The `tags` list controls which filters it appears under.
+- **Projects:** add an entry to `src/data/projects.js` and its image to `public/images/projects/`. The `tags` list controls which filters it appears under.
 - **Link preview:** the `og:url` and `og:image` tags in `index.html` use the GitHub Pages address.
 
 ## Deployment

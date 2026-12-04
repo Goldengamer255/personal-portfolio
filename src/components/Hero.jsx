@@ -146,8 +146,8 @@ export default function Hero() {
         animate="show"
       >
         <motion.p variants={rise} className="mb-7 text-lg min-[1900px]:text-2xl">
-          I'm a Software Engineering (Honours) student at the University of Auckland, building full-stack apps and
-          backend services. I graduate in 2027.
+          I'm a Software Engineering (Honours) student at the University of Auckland, building full-stack apps,
+          backend services and AI projects. I graduate in 2027.
         </motion.p>
         <motion.div variants={rise} className="mb-6 flex flex-wrap items-center gap-6 lg:justify-end">
           {/* The green line grows when you hover the button */}

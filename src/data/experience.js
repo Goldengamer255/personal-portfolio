@@ -28,6 +28,6 @@ export const timeline = [
   {
     "when": "Before that",
     "title": "Lynfield College",
-    "text": "Student representative."
+    "text": "NCEA Levels 1, 2 and 3, each endorsed with Excellence. Student representative."
   }
 ]

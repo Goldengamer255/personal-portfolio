@@ -2,7 +2,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 
 const rows = [
-  ['React', 'Java', 'TypeScript', 'Spring Boot', 'Node.js', 'C#'],
+  ['React', 'Java', 'Tailwind CSS', 'Spring Boot', 'Node.js', 'C#'],
   ['Python', 'MongoDB', 'ASP.NET Core', 'JavaScript', 'SQL', 'Git'],
 ]
 

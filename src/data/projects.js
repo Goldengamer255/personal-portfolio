@@ -66,6 +66,25 @@ export const projects = [
     }
   },
   {
+    "title": "Personal portfolio website",
+    "image": "images/projects/portfolio.jpg",
+    "tags": [
+      "starred",
+      "web"
+    ],
+    "description": "The site you're on: a single-page portfolio with a cursor-reactive title, scroll-driven animations and filterable projects, built and deployed automatically with GitHub Actions.",
+    "tech": [
+      "React",
+      "Tailwind CSS",
+      "Motion",
+      "GSAP"
+    ],
+    "link": {
+      "href": "https://github.com/Goldengamer255/personal-portfolio",
+      "label": "View source"
+    }
+  },
+  {
     "title": "NZSL web app",
     "image": "images/projects/nzsl-web-app.svg",
     "tags": [
