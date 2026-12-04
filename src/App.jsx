@@ -10,6 +10,7 @@ import Marquee from './components/Marquee'
 import PixelTrail from './components/PixelTrail'
 import Projects from './components/Projects'
 import SideDots from './components/SideDots'
+import SideSquares from './components/SideSquares'
 import Toolbox from './components/Toolbox'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         Skip to projects
       </a>
       <PixelTrail />
+      <SideSquares />
       <Header />
       <SideDots />
       <main>

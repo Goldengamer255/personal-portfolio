@@ -44,7 +44,7 @@ personal-portfolio/
     ├── App.jsx         # Order of the page sections
     ├── components/     # One file per section
     ├── data/           # Text for projects, skills, experience and so on
-    ├── hooks/          # Scroll reveal and nav highlighting
+    ├── hooks/          # Nav highlighting
     ├── index.css       # Tailwind setup and colour names
     └── styles.css      # Design tokens, layout and components
 ```

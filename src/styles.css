@@ -70,21 +70,23 @@ a { color: inherit; }
    Layout
    ============================================================ */
 main {
-    max-width: 1000px;
+    max-width: 1160px;
     margin: 0 auto;
 }
 
 section {
-    padding: 100px 0;
+    padding: 110px 0;
 }
 
-h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 4vw, 2.5rem);
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--text-bright);
-    margin-bottom: 40px;
+h1, h2 { font-weight: 800; letter-spacing: -0.03em; }
+
+/* Square blocks used by the toolbox, certifications and interests */
+.tile {
+    transition: translate 0.2s, box-shadow 0.2s;
+}
+.tile:hover {
+    translate: -6px -6px;
+    box-shadow: 6px 6px 0 rgba(134, 201, 138, 0.35);   /* hard pixel shadow, no blur */
 }
 
 /* ============================================================
@@ -104,55 +106,80 @@ h2 {
     height: 9px;
     background: var(--accent);
     box-shadow: 0 0 0 0 rgba(134, 201, 138, 0.6);
-    animation: ping 2.4s ease-out infinite;
+    animation: dot-ripple 2.4s ease-out infinite;
 }
 
-@keyframes ping {
+@keyframes dot-ripple {
     0%   { box-shadow: 0 0 0 0 rgba(134, 201, 138, 0.55); }
     80%, 100% { box-shadow: 0 0 0 10px rgba(134, 201, 138, 0); }
 }
 
 /* ============================================================
-   Projects (unchanged from your version for now, cleaned of duplicates)
+   Projects
    ============================================================ */
-#projects h2 { margin-bottom: 14px; }
+.section-note {
+    color: var(--text-dim);
+    font-size: 1.25rem;
+    margin: -24px 0 32px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.chip {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-body);
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    padding: 9px 22px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--text-bright); }
+.chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg-main);
+}
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 32px;
 }
 
 .project-card {
     background-color: var(--bg-surface);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0;
     padding: 35px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     position: relative;
     overflow: hidden;
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    transition: border-color 0.2s;
 }
-
-.project-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 30px -10px var(--border-hover);
-}
+.project-card:hover { border-color: var(--accent); }
 
 .project-card h3 {
     font-family: var(--font-display);
-    font-size: 1.4rem;
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
     color: var(--text-bright);
     margin-bottom: 15px;
 }
 
 .project-card p {
     color: var(--text-dim);
-    font-size: 0.95rem;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
     line-height: 1.7;
 }
 
@@ -160,28 +187,28 @@ h2 {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
+    gap: 8px;
+    margin-bottom: 24px;
 }
 
 .tech-badges li {
-    background-color: rgba(134, 201, 138, 0.08);
+    background-color: rgba(134, 201, 138, 0.1);
     color: var(--accent);
-    border: 1px solid rgba(134, 201, 138, 0.15);
     font-family: var(--font-mono);   /* the only monospace on the page: code-style text */
     font-size: 0.75rem;
     font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 8px;
+    padding: 6px 12px;
     letter-spacing: 0.04em;
 }
 
 .project-link {
     margin-top: auto;
-    text-decoration: none;
     color: var(--accent);
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     transition: color 0.2s;
 }
 .project-link:hover { color: var(--text-bright); }
@@ -195,15 +222,21 @@ h2 {
 }
 .project-links + .coursework { margin-top: 16px !important; }
 
-/* Scroll reveal (kept from your version) */
-.scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+.coursework {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin: auto 0 0 !important;   /* pins the note to the bottom of the card */
 }
-.scroll-reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+
+.empty { padding: 2rem 0; color: var(--text-dim); }
+
+.project-media {
+    display: block;
+    width: calc(100% + 70px);          /* bleed to the card edges (card padding is 35px) */
+    max-width: none;
+    aspect-ratio: 640 / 340;
+    margin: -35px -35px 26px;
+    background: #0f1510;               /* shown while the image loads */
 }
 
 /* ============================================================
@@ -211,327 +244,12 @@ h2 {
    ============================================================ */
 @media (max-width: 40rem) {
     section { padding: 70px 0; }
+    .project-card { padding: 24px; }
+    .project-media { width: calc(100% + 48px); margin: -24px -24px 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .dot { animation: none; }
-    .scroll-reveal { opacity: 1; transform: none; transition: none; }
-    .project-card { transition: none; }
-}
-
-/* ============================================================
-   Step 2: Toolbox, project filters, coursework note
-   ============================================================ */
-.section-note {
-    max-width: 40rem;
-    color: var(--text-dim);
-    font-size: 0.98rem;
-    margin-bottom: 28px;
-}
-
-/* Toolbox */
-#skills { padding-top: 40px; }
-#skills h2 { margin-bottom: 32px; }
-
-/* One row per category: label on the left, tags flowing on the right */
-.skill-groups {
-    border-top: 1px solid var(--line);
-}
-.skill-group {
-    display: grid;
-    grid-template-columns: 11rem 1fr;
-    gap: 12px 32px;
-    align-items: start;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-}
-.skill-group h3 { padding-top: 8px; margin-bottom: 0 !important; }
-
-@media (max-width: 40rem) {
-    .skill-group { grid-template-columns: 1fr; }
-    .skill-group h3 { padding-top: 0; }
-}
-
-.skill-groups h3 {
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.02em;
-    margin-bottom: 14px;
-}
-
-.tags {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.tags li {
-    background: var(--bg-surface);
-    border: 1px solid var(--line);
-    color: var(--text-bright);
-    font-family: var(--font-display);
-    font-size: 0.92rem;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 10px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.tags li:hover {
-    border-color: var(--accent);
-}
-
-/* Filters */
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-}
-
-.chip {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--text-body);
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    padding: 7px 18px;
-    cursor: pointer;
-    transition: color 0.2s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
-}
-
-.chip:hover {
-    border-color: var(--accent);
-    color: var(--text-bright);
-}
-
-.chip[aria-pressed="true"] {
-    background: rgba(134, 201, 138, 0.1);
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-/* display:flex on .project-card would override the hidden attribute */
-.project-card[hidden] { display: none; }
-
-.project-card .tech-badges { margin-bottom: 24px; }
-
-.coursework {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    color: var(--text-dim);
-    margin: auto 0 0 !important;   /* pins the note to the bottom of the card */
-}
-
-.empty {
-    padding: 2rem 0;
-    color: var(--text-dim);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .chip, .tags li { transition: none; }
-}
-
-/* Keep the hover lift working after the reveal animation has finished */
-.project-card.scroll-reveal.active:hover { transform: translateY(-5px); }
-
-/* ============================================================
-   Step 3: Experience, Beyond code, Contact
-   ============================================================ */
-#experience, #beyond { padding-top: 40px; }
-
-.timeline {
-    list-style: none;
-    border-top: 1px solid var(--line);
-}
-
-.timeline li {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 24px;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.when {
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--accent);
-    padding-top: 0.3rem;
-}
-
-.timeline h3,
-.beyond dt {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    color: var(--text-bright);
-}
-
-.timeline h3 { margin-bottom: 6px; }
-.timeline p, .beyond dd { max-width: 40rem; }
-.timeline .detail { color: var(--text-dim); font-size: 0.95rem; margin-top: 8px; }
-
-.beyond { border-top: 1px solid var(--line); }
-
-.beyond > div {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 24px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-@media (max-width: 40rem) {
-    .timeline li, .beyond > div { grid-template-columns: 1fr; gap: 6px; }
-}
-
-/* ============================================================
-   Step 4: project images
-   ============================================================ */
-.project-media {
-    display: block;
-    width: calc(100% + 70px);          /* bleed to the card edges (card padding is 35px) */
-    max-width: none;
-    height: auto;
-    aspect-ratio: 640 / 340;
-    margin: -35px -35px 26px;
-    border-bottom: 1px solid var(--line);
-    background: #0f1510;               /* shown while the image loads */
-}
-
-@media (max-width: 40rem) {
-    .project-card { padding: 24px; }
-    .project-media { width: calc(100% + 48px); margin: -24px -24px 22px; }
-}
-
-/* "(in progress)" note beside a project title */
-.status-tag {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--accent);
-    white-space: nowrap;
-}
-
-/* ============================================================
-   Toolbox: tag styles by kind, and the power-on moment
-   ============================================================ */
-/* Languages: cyan-tinted. Tools: the default tag. Concepts: quieter outlined pills, because they are ideas, not things you install. */
-.tags-languages li {
-    background: rgba(134, 201, 138, 0.06);
-    border-color: rgba(134, 201, 138, 0.22);
-}
-.tags-concepts li {
-    border-radius: 999px;
-    border-color: rgba(255, 255, 255, 0.1);
-    background: transparent;
-    color: var(--text-body);
-}
-
-/* When a group scrolls into view its tags light up one after another, like a neon sign starting.
-   The delay comes from --i, which script.js sets per tag. Plays once. */
-.skill-group.active .tags li {
-    animation: power-on 0.9s ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 38ms + 150ms);
-}
-
-@keyframes power-on {
-    0%   { opacity: 0.2; box-shadow: none; }
-    16%  { opacity: 1;   border-color: var(--accent); }
-    30%  { opacity: 0.4; border-color: var(--line);        box-shadow: none; }
-    44%  { opacity: 1;   border-color: var(--accent); }
-    100% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .skill-group.active .tags li { animation: none; }
-}
-
-/* ============================================================
-   Certifications
-   ============================================================ */
-#certifications { padding-top: 40px; }
-#certifications h2 { margin-bottom: 32px; }
-
-.certs {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-}
-
-/* A dashed edge means "in progress"; it becomes solid when the certification is earned. */
-.cert {
-    display: flex;
-    flex-direction: column;
-    padding: 4px 0 4px 26px;
-    border-left: 2px dashed var(--accent);
-}
-.cert[data-status="earned"] { border-left-style: solid; }
-
-.cert-issuer {
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    color: var(--text-dim);
-    margin-bottom: 8px;
-}
-.cert h3 {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    color: var(--text-bright);
-    margin-bottom: 10px;
-}
-.cert-status {
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 14px;
-}
-.cert-note {
-    color: var(--text-dim);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 18px;
-    max-width: 46ch;
-}
-.cert .project-link { margin-top: auto; align-self: flex-start; }
-
-@media (max-width: 40rem) {
-    .certs { grid-template-columns: 1fr; }
-}
-
-/* ============================================================
-   Type and link finishing
-   ============================================================ */
-/* Headings: heavier and tighter, so the type carries the personality */
-h1, h2 { font-weight: 800; letter-spacing: -0.03em; }
-.project-card h3, .cert h3 { font-weight: 700; letter-spacing: -0.01em; }
-.logo { font-weight: 800; letter-spacing: -0.02em; }
-
-/* Links are underlined text, no arrows */
-.project-link {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-}
-
-/* ============================================================
-   Timeline and Beyond code: rows slide in from the left and light up
-   ============================================================ */
-.timeline h3, .beyond dt { transition: color 0.2s; }
-.timeline li:hover h3, .beyond > div:hover dt { color: var(--accent); }
-
-@media (prefers-reduced-motion: no-preference) {
-    .timeline .scroll-reveal, .beyond .scroll-reveal { transform: translateX(-48px); }
-    .timeline .scroll-reveal.active, .beyond .scroll-reveal.active { transform: none; }
+    .tile, .chip, .project-card { transition: none; }
 }
